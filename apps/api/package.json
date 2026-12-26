@@ -1,0 +1,16 @@
+{
+  "name": "@health/api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "deploy:guided": "sam deploy --guided",
+    "local": "sam local start-api"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.913.0",
+    "@aws-sdk/lib-dynamodb": "^3.913.0"
+  },
+  "devDependencies": { "esbuild": "^0.24.2" }
+}

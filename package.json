@@ -1,0 +1,26 @@
+{
+  "name": "health-monitor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline-first Android health collector, Next.js dashboard, and AWS Lambda API",
+  "license": "MIT",
+  "workspaces": ["apps/api", "apps/web"],
+  "scripts": {
+    "dev": "npm run dev:web",
+    "dev:web": "npm run dev -w @health/web",
+    "build:web": "npm run build -w @health/web",
+    "build:api": "npm run build -w @health/api",
+    "build": "npm run build:web && npm run build:api",
+    "start:web": "npm run start -w @health/web",
+    "typecheck": "npm run typecheck -w @health/web",
+    "deploy:api": "npm run build:api && sam build --template-file apps/api/template.yaml && sam deploy --guided --template-file .aws-sam/build/template.yaml",
+    "local:api": "sam local start-api --template-file apps/api/template.yaml"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
